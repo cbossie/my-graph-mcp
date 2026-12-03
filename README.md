@@ -7,7 +7,7 @@ A local [MCP](https://modelcontextprotocol.io) server for Microsoft Graph, writt
 | Area | Tools |
 |---|---|
 | **OneNote** | `onenote_list_notebooks`, `onenote_list_section_groups`, `onenote_list_sections`, `onenote_find_by_path`, `onenote_create_section`, `onenote_list_pages`, `onenote_get_page`, `onenote_create_page`, `onenote_append_to_page` |
-| **Mail** | `mail_create_draft` (drafts only, never sends) |
+| **Mail** | `mail_list_messages`, `mail_get_message` (read-only), `mail_create_draft` (drafts only, never sends) |
 | **Teams** | `teams_list_chats`, `teams_get_chat_messages` (read-only). Optional channel tools: `teams_list_teams`, `teams_list_channels`, `teams_get_channel_messages` |
 | **Calendar** (optional, `CALENDAR` switch) | `calendar_list_calendars`, `calendar_list_events`, `calendar_get_event`, `calendar_create_event`, `calendar_update_event`, `calendar_delete_event`. No attendee options, and no send/accept/decline tools: see below |
 | **Planner** (optional, `PLANNER` switch) | `planner_list_plans`, `planner_get_plan`, `planner_list_buckets`, `planner_list_tasks`, `planner_list_my_tasks`, `planner_get_task`, `planner_create_task`, `planner_update_task`, `planner_complete_task`. No delete tools |
@@ -40,7 +40,7 @@ Delegated Microsoft Graph permissions, by area:
 | Area | Permission |
 |---|---|
 | OneNote | `Notes.ReadWrite.All` |
-| Mail drafts | `Mail.ReadWrite` |
+| Mail (read + drafts) | `Mail.ReadWrite` (`Mail.Read` alone would cover reading only) |
 | Teams chats | `Chat.Read` |
 | Lists | `Sites.ReadWrite.All` |
 
